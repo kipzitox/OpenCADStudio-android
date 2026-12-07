@@ -1,4 +1,4 @@
-name: Android fix APK
+﻿name: Android fix APK
 
 on:
   workflow_dispatch:
@@ -62,7 +62,7 @@ jobs:
           CARGO_APK_RELEASE_KEYSTORE_PASSWORD: android
         run: |
           export ANDROID_NDK_ROOT="$ANDROID_NDK_LATEST_HOME"
-          android/build-apk.sh aarch64-linux-android
+          bash android/build-apk.sh aarch64-linux-android
           mv target/release/apk/OpenCADStudio.apk OpenCADStudio-android-fix-mouse-keyboard-android-arm64.apk
 
       - name: Upload APK artifact
@@ -84,3 +84,4 @@ jobs:
               --title "OpenCADStudio Android v2026.49 - mouse/keyboard fix" \
               --notes "Base OpenCADStudio v2026.49. Android arm64. Fix: physical mouse/trackpad hover, left/right/middle buttons, scroll; keyboard event baseline. Built in CI."
           fi
+
