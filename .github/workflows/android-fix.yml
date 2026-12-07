@@ -58,6 +58,10 @@ jobs:
 
       - name: Build corrected Android APK
         env:
+          CARGO_BUILD_JOBS: "1"
+          CARGO_PROFILE_RELEASE_DEBUG: "false"
+          CARGO_PROFILE_RELEASE_INCREMENTAL: "false"
+          CARGO_PROFILE_RELEASE_LTO: "off"
           CARGO_APK_RELEASE_KEYSTORE: ${{ runner.temp }}/release.keystore
           CARGO_APK_RELEASE_KEYSTORE_PASSWORD: android
         run: |
@@ -84,5 +88,6 @@ jobs:
               --title "OpenCADStudio Android v2026.49 - mouse/keyboard fix" \
               --notes "Base OpenCADStudio v2026.49. Android arm64. Fix: physical mouse/trackpad hover, left/right/middle buttons, scroll; keyboard event baseline. Built in CI."
           fi
+
 
 
