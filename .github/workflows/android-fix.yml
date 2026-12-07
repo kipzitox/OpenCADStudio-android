@@ -47,7 +47,7 @@ jobs:
 
       - name: Prepare APK
         env:
-          APK_VERSION: 2026.49.1
+          APK_VERSION: 1.0.0
         run: |
           sed -i "0,/^version = .*/s//version = \"$APK_VERSION\"/" android/Cargo.toml
           mkdir -p android/runtime_libs/arm64-v8a
@@ -84,4 +84,5 @@ jobs:
               --title "OpenCADStudio Android v2026.49 - mouse/keyboard fix" \
               --notes "Base OpenCADStudio v2026.49. Android arm64. Fix: physical mouse/trackpad hover, left/right/middle buttons, scroll; keyboard event baseline. Built in CI."
           fi
+
 
