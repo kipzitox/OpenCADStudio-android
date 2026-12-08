@@ -67,19 +67,19 @@ jobs:
         run: |
           export ANDROID_NDK_ROOT="$ANDROID_NDK_LATEST_HOME"
           bash android/build-apk.sh aarch64-linux-android
-          mv target/release/apk/OpenCADStudio.apk OpenCADStudio-android-fix-mouse-keyboard-android-arm64.apk
+          mv target/release/apk/OpenCADStudio.apk OpenCADStudio-android-fix-v2026.49.1-arm64.apk
 
       - name: Publish corrected APK release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          tag=android-fix-mouse-keyboard-v2026.49
+          tag=android-fix-v2026.49.1
           if gh release view "$tag" >/dev/null 2>&1; then
-            gh release upload "$tag" OpenCADStudio-android-fix-mouse-keyboard-android-arm64.apk --clobber
+            gh release upload "$tag" OpenCADStudio-android-fix-v2026.49.1-arm64.apk --clobber
           else
-            gh release create "$tag" OpenCADStudio-android-fix-mouse-keyboard-android-arm64.apk \
-              --title "OpenCADStudio Android v2026.49 - mouse/keyboard fix" \
-              --notes "Base OpenCADStudio v2026.49. Android arm64. Fix: physical mouse/trackpad hover, left/right/middle buttons, scroll; keyboard event baseline. Built in CI."
+            gh release create "$tag" OpenCADStudio-android-fix-v2026.49.1-arm64.apk \
+              --title "OpenCADStudio Android v2026.49.1 - mouse/keyboard + save handoff fix" \
+              --notes "Base OpenCADStudio v2026.49. Android arm64. Fix: physical mouse/trackpad hover, left/right/middle buttons, scroll; keyboard Unicode text; release edit lock after save on Android to avoid AutoCAD handoff lock/conflict. Built in CI."
           fi
 
 

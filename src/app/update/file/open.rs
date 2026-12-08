@@ -261,6 +261,14 @@ impl OpenCADStudio {
             None => self.install_native_edit_guard(i, path, None),
         }
         self.tabs[i].disk_fingerprint = crate::io::edit_lock::FileFingerprint::capture(path).ok();
+        // Android handoff: release the edit lease after save so other apps
+        // (e.g. AutoCAD) can open the file without lock/conflict warnings.
+        // Keep disk_fingerprint for external-change detection on next save.
+        #[cfg(target_os = "android")]
+        {
+            self.tabs[i].edit_lease = None;
+            self.tabs[i].edit_lock_conflict = false;
+        }
         #[cfg(not(target_arch = "wasm32"))]
         // Any other open drawing that references `path` re-reads it, the
         // same as an external reload: a source edited and saved in this
